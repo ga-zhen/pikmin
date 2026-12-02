@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>皮克敏 Bloom｜當月活動任務檢核進度表</title>
-  <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts: Inter 與 Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -23,7 +21,6 @@
     };
   </script>
   <style>
-    /* 輪次切換向左／向右滑動進場動畫 */
     @keyframes roundSlideInFromRight {
       0% {
         opacity: 0;
@@ -54,7 +51,6 @@
       animation: roundSlideInFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* 蘑菇逐顆打擊勾選微動畫 */
     @keyframes mushroomPop {
       0% { transform: scale(0.88); }
       60% { transform: scale(1.12); }
@@ -64,11 +60,17 @@
     .mushroom-hit-pop {
       animation: mushroomPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    input[type="date"] {
+      max-width: 100%;
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#f2f9ee] bg-[radial-gradient(#cce7be_1px,transparent_1px)] [background-size:18px_18px] text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white overflow-x-hidden">
 
-  <!-- 頂部多彩花叢裝飾橫幅（呼應皮克敏花朵綻放主題） -->
   <div class="w-full overflow-hidden bg-gradient-to-r from-sky-100/80 via-emerald-100/70 to-amber-100/80 border-b border-emerald-200/70">
     <div class="max-w-3xl mx-auto px-4 pt-2 pb-1 flex items-end justify-between text-lg sm:text-xl select-none tracking-widest opacity-90" aria-hidden="true">
       <span>🪻🌱🌼</span>
@@ -79,10 +81,8 @@
     </div>
   </div>
 
-  <!-- 主容器 -->
   <div class="main-wrapper max-w-3xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- 1. 皮克敏 Bloom 清新頂部看板 -->
     <header class="bg-white/95 backdrop-blur-xs rounded-3xl shadow-[0_6px_24px_-6px_rgba(16,185,129,0.14)] border-2 border-emerald-200/90 overflow-hidden">
       <div class="h-2 bg-gradient-to-r from-emerald-400 via-lime-400 to-teal-400"></div>
       <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
@@ -116,11 +116,10 @@
         </div>
       </div>
     </header>
-    <!-- 4. 可左右滑動轉場的輪次進度視窗（儀表板 + 篩選 + Stage 1~4 大卡片） -->
+
     <div id="roundViewportWrapper" class="overflow-hidden">
       <div id="roundSlideContainer" class="space-y-4">
 
-        <!-- 檢核進度總覽儀表板 -->
         <section class="bg-white/95 backdrop-blur-xs rounded-3xl shadow-[0_6px_24px_-6px_rgba(16,185,129,0.12)] border border-emerald-200/90 p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-emerald-100/80">
             <div class="flex items-center gap-2">
@@ -132,12 +131,11 @@
               </span>
             </div>
             <span id="totalRoundsIndicator" class="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
-              目前第 1 / 1 輪
+              目前第 1 / 4 輪
             </span>
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 items-stretch">
-            <!-- 左：SVG 動態環形進度 -->
             <div class="flex items-center gap-2.5 sm:gap-3 bg-gradient-to-br from-emerald-50 to-lime-50/70 rounded-2xl p-2.5 sm:p-3 border border-emerald-200/70">
               <div class="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 flex items-center justify-center">
                 <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
@@ -154,25 +152,21 @@
               </div>
             </div>
 
-            <!-- 中：已完成任務數 -->
             <div class="bg-gradient-to-br from-teal-50/80 to-emerald-50/50 rounded-2xl p-2.5 sm:p-3 border border-teal-200/70 flex flex-col items-center justify-center text-center">
               <div id="completedCountNum" class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono leading-none">0</div>
               <div class="text-[11px] sm:text-xs font-extrabold text-slate-600 mt-1.5">已完成任務</div>
             </div>
 
-            <!-- 右：還剩幾項任務 -->
             <div class="bg-gradient-to-br from-rose-50/90 to-amber-50/60 rounded-2xl p-2.5 sm:p-3 border border-rose-200/80 flex flex-col items-center justify-center text-center">
               <div id="remainingCountNum" class="text-2xl sm:text-3xl font-black text-rose-500 font-mono leading-none">31</div>
               <div class="text-[11px] sm:text-xs font-extrabold text-slate-600 mt-1.5">還剩幾項任務</div>
             </div>
           </div>
 
-          <!-- 細緻漸層進度條 -->
           <div class="w-full h-2.5 bg-emerald-100/90 rounded-full overflow-hidden p-0.5">
             <div id="overallProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-lime-400 to-teal-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
           </div>
 
-          <!-- 每日 3 次免費打菇扣打 & 預計全破日期提示 -->
           <div class="pt-2.5 border-t border-emerald-100/80 flex flex-col gap-2">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div class="flex flex-wrap items-center gap-2">
@@ -180,14 +174,10 @@
                   <span>🍄</span>
                   <span>今日免費打菇（剩 <span id="remainQuotaSpan" class="text-amber-600 font-mono font-black">3</span>/3）：</span>
                 </span>
-                <div id="mushroomQuotaButtons" class="inline-flex items-center gap-1.5">
-                  <!-- JS 動態渲染 0, 1, 2, 3 -->
-                </div>
+                <div id="mushroomQuotaButtons" class="inline-flex items-center gap-1.5"></div>
               </div>
 
-              <div id="forecastBannerBadge" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200">
-                <!-- JS 動態渲染預計完成日 -->
-              </div>
+              <div id="forecastBannerBadge" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200"></div>
             </div>
 
             <p class="text-[11px] text-slate-500 leading-relaxed">
@@ -196,14 +186,9 @@
           </div>
         </section>
 
-        <!-- 階段快速切換 & 篩選列（全部 / 未完成 / 已完成） -->
         <section class="space-y-2.5">
-          <!-- Stage 1 ~ 4 階段頁籤 -->
-          <div id="stageTabsContainer" class="flex items-center gap-2 overflow-x-auto pb-1">
-            <!-- JS 動態渲染全部階段 + Stage 1 ~ 4 -->
-          </div>
+          <div id="stageTabsContainer" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
 
-          <!-- 狀態篩選列 + 活動日期與重設 -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="inline-flex items-center gap-1 bg-white/95 p-1 rounded-2xl border border-emerald-200/90 shadow-2xs">
               <button type="button" data-status-filter="ALL" onclick="setStatusFilter('ALL')"
@@ -232,41 +217,36 @@
             </div>
           </div>
 
-          <!-- 可收合的活動日期與名稱設定面板 -->
-          <div id="settingsDrawer" class="hidden bg-white rounded-3xl border border-emerald-200 p-4 shadow-sm space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
+          <div id="settingsDrawer" class="hidden bg-white rounded-3xl border border-emerald-200 p-4 shadow-sm space-y-3 overflow-hidden min-w-0">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 min-w-0">
+              <div class="min-w-0">
                 <label for="eventNameInput" class="block text-xs font-bold text-slate-600 mb-1">活動名稱</label>
                 <input id="eventNameInput" type="text"
-                  class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  class="w-full max-w-full min-w-0 px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label for="startDateInput" class="block text-xs font-bold text-slate-600 mb-1">活動開始日</label>
                 <input id="startDateInput" type="date"
-                  class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  class="w-full max-w-full min-w-0 px-2.5 sm:px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label for="endDateInput" class="block text-xs font-bold text-slate-600 mb-1">活動截止日</label>
                 <input id="endDateInput" type="date"
-                  class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  class="w-full max-w-full min-w-0 px-2.5 sm:px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
             </div>
-            <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">
               <span>今日基準：<strong id="todayLabel" class="font-mono text-slate-700"></strong></span>
               <span>每日免費打菇額度：<strong>3 次</strong>（已勾選完成會自動重算後續日期）</span>
             </div>
           </div>
         </section>
 
-        <!-- 每個 Stage 一張大卡片（內含多項可勾選任務） -->
-        <section id="taskListContainer" class="space-y-4">
-          <!-- 由 JS 動態渲染 Stage 1 ~ Stage 4 大卡片 -->
-        </section>
+        <section id="taskListContainer" class="space-y-4"></section>
 
       </div>
     </div>
 
-    <!-- 5. 底部輪次切換導覽列（上一輪 / 輪次指示 / 下一輪向左滑動按鈕） -->
     <section class="bg-white/95 backdrop-blur-xs rounded-3xl shadow-[0_6px_24px_-6px_rgba(16,185,129,0.14)] border-2 border-emerald-200/90 p-3.5 sm:p-4">
       <div class="flex items-center justify-between gap-2.5">
         <button type="button" id="prevRoundBtn" onclick="goToPrevRound()"
@@ -274,29 +254,23 @@
           <span>←</span>
           <span>上一輪</span>
         </button>
-
-        <div id="roundDotsContainer" class="flex items-center justify-center gap-1.5 flex-wrap px-1">
-          <!-- JS 動態渲染第 1 輪、第 2 輪...圓點指示器 -->
-        </div>
-
+        <div id="roundDotsContainer" class="hidden sm:flex items-center justify-center gap-1.5 flex-wrap px-1"></div>
         <button type="button" id="nextRoundBtn" onclick="goToNextRound()"
-          class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.97] text-white font-black text-xs sm:text-sm shadow-md shadow-emerald-500/25 transition cursor-pointer shrink-0">
+          class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-40 disabled:pointer-events-none active:scale-[0.97] text-white font-black text-xs sm:text-sm shadow-md shadow-emerald-500/25 transition cursor-pointer shrink-0">
           <span id="nextRoundBtnLabel">下一輪（第 2 輪）</span>
           <span class="text-base leading-none">→</span>
         </button>
       </div>
     </section>
 
-    <!-- 頁尾說明 -->
     <footer class="text-center text-xs text-slate-500/80 pt-2 pb-6 space-y-1">
       <p>🌱 皮克敏 Bloom 活動任務檢核清單・進度僅存於您目前的裝置瀏覽器，不佔用外部資料庫。</p>
       <p>隨時可按上方「一鍵備份試算表」將完整紀錄帶入 Google 試算表保存。</p>
-      <p class="font-mono text-[11px] text-slate-400 pt-1">本網站由AI製作 版本v1.0.0</p>
+      <p class="font-mono text-[11px] text-slate-400 pt-1">本網站由AI製作 版本v1.1.0</p>
     </footer>
 
   </div>
 
-  <!-- ================= 彈窗 1：一鍵備份至 Google 試算表 ================= -->
   <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-emerald-200 overflow-hidden">
       <div class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-5 py-4 flex items-center justify-between">
@@ -331,7 +305,6 @@
     </div>
   </div>
 
-  <!-- ================= 彈窗 2：還原備份資料 ================= -->
   <div id="restoreModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-emerald-200 overflow-hidden">
       <div class="bg-gradient-to-r from-sky-500 to-emerald-500 text-white px-5 py-4 flex items-center justify-between">
@@ -368,7 +341,6 @@
     </div>
   </div>
 
-  <!-- ================= 彈窗 3：確認對話框 ================= -->
   <div id="confirmDialogModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-emerald-200 p-5 space-y-4">
       <h3 id="confirmDialogTitle" class="text-base font-black text-slate-900">確認操作</h3>
@@ -386,41 +358,20 @@
     </div>
   </div>
 
-  <!-- 輕量提示條 (Toast) -->
   <div id="toastBanner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs sm:text-sm font-bold shadow-xl backdrop-blur-xs">
     <span id="toastMessage">已儲存</span>
   </div>
 
-  <!-- =========================================================================
-       【系統架構總覽（供後續工程師與 AI 快速閱讀）】
-       本檔案為單檔純前端「皮克敏 Bloom 當月活動任務檢核進度表」：
-       - 1. 預設任務範本區：定義「手搖鈴飾品皮克敏」第 1～4 階段固定任務（不提供編輯/刪除）。
-       - 2. 日期與時間工具區：處理本地日曆日（YYYY-MM-DD）、跨日判斷與日期格式化。
-       - 3. 本機儲存與狀態管理區：使用 localStorage 儲存使用者各自進度，支援跨日重置每日 3 次免費打菇。
-       - 4. 每日 3 次免費打菇排程引擎：依剩餘免費額度與跨輪次銜接推算各任務／階段／整輪預計完成日。
-       - 5. 畫面渲染區：渲染總覽儀表板、篩選列、Stage 1~4 大卡片、蘑菇逐顆勾選與兩段式日期標籤。
-       - 6. 互動事件與輪次滑動轉場區：處理勾選、打菇扣打、篩選與左右滑動切換輪次。
-       - 7. 免設欄位一鍵備份與還原區：輸出含表頭 TSV/CSV 供貼入 Google 試算表或還原舊紀錄。
-       - 8. 彈窗與提示工具區：控制備份、還原、確認對話框與 Toast 提示。
-       - 9. 初始化啟動區：綁定事件並執行初次渲染。
-
-       【不可更動或更動時須同步檢查的關鍵項目（請勿隨意破壞）】
-       [不可更動] STORAGE_KEY ('pikmin_bloom_event_tracker_v1')：若隨意更改，既有使用者的本機存檔會讀不到。
-       [不可更動] FREE_MUSHROOMS_PER_DAY = 3：皮克敏 Bloom 每日免費打菇上限核心規則。
-       [不可更動] 任務清單不可新增／編輯／刪除：維持檢核清單一致性與排程推算穩定性。
-       [需同步檢查] 跨輪次接續計算（calculateScheduleForecast）與兩段式日期顯示（primaryDateLabel / secondaryDateLabel）。
-       [需同步檢查] SHEET_HEADERS 欄位順序與 executeRestoreFromText 的欄位對應邏輯。
-       ========================================================================= -->
   <script>
-    // =========================================================================
-    // 1. 常數與手搖鈴飾品皮克敏活動預設任務範本（第 1 ～ 4 階段）
-    //    [不可更動規則] 任務結構由範本固定產生，不開放使用者修改或刪除個別任務。
-    // =========================================================================
-    const STORAGE_KEY = 'pikmin_bloom_event_tracker_v1'; // [不可更動] 既有使用者本機儲存鍵名
-    const FREE_MUSHROOMS_PER_DAY = 3; // [不可更動] 每日免費打菇上限
+    const STORAGE_KEY = 'pikmin_bloom_event_tracker_v1';
+    const FREE_MUSHROOMS_PER_DAY = 3;
+    const DEFAULT_MAX_MONTHLY_ROUNDS = 4;
 
-    // 記憶體備援儲存（當瀏覽器處於封鎖 localStorage 或隱私模式例外時使用）
     let memoryFallbackStorage = null;
+    let appState = null;
+    let stageFilter = 'ALL';
+    let statusFilter = 'ALL';
+    let toastTimer = null;
 
     function readStorageSafely(key) {
       try {
@@ -568,9 +519,6 @@
       return normalized;
     }
 
-    // =========================================================================
-    // 2. 本地日期與時間輔助函式
-    // =========================================================================
     function getTodayIsoString() {
       const now = new Date();
       const y = now.getFullYear();
@@ -617,13 +565,219 @@
       return `${parts[1]}/${parts[2]} (${w})`;
     }
 
-    // =========================================================================
-    // 3. 裝置本機儲存（localStorage）與跨日打菇扣打重置
-    // =========================================================================
-    let appState = null;
-    let stageFilter = 'ALL';
-    let statusFilter = 'ALL';
-    let toastTimer = null;
+    /**
+     * 依指定輪次的任務清單與起始基準日，推算該輪的預計完成日期（YYYY-MM-DD）
+     */
+    function estimateRoundCompletionDateIso(stepsList, baseStartIso, initialDayOffset, initialFreeToday) {
+      const sortedSteps = [...(Array.isArray(stepsList) ? stepsList : createClassicTemplateSteps())].sort((a, b) => {
+        if (a.stage !== b.stage) return a.stage - b.stage;
+        return a.step - b.step;
+      });
+
+      let dayOffset = Math.max(0, Number(initialDayOffset) || 0);
+      let remainingFreeToday = Math.max(0, Number(initialFreeToday) || 0);
+      let roundFinishIso = addDaysToIso(baseStartIso, dayOffset);
+
+      sortedSteps.forEach((item) => {
+        if (item && item.completed) return;
+
+        const mushReq = Math.max(0, Number(item && item.mushroomsRequired) || 0);
+        const mushDone = Math.min(mushReq, Math.max(0, Number(item && item.mushroomsDefeated) || 0));
+        let needed = Math.max(0, mushReq - mushDone);
+
+        if (needed <= 0) {
+          const curIso = addDaysToIso(baseStartIso, dayOffset);
+          if (curIso > roundFinishIso) roundFinishIso = curIso;
+          return;
+        }
+
+        while (needed > 0) {
+          if (remainingFreeToday <= 0) {
+            dayOffset += 1;
+            remainingFreeToday = FREE_MUSHROOMS_PER_DAY;
+          }
+          const consume = Math.min(needed, remainingFreeToday);
+          needed -= consume;
+          remainingFreeToday -= consume;
+        }
+
+        const finishIso = addDaysToIso(baseStartIso, dayOffset);
+        if (finishIso > roundFinishIso) {
+          roundFinishIso = finishIso;
+        }
+      });
+
+      return {
+        finishIso: roundFinishIso,
+        nextDayOffset: dayOffset,
+        nextFreeToday: remainingFreeToday
+      };
+    }
+
+    /**
+     * 偵測使用者是否可以解鎖下一輪任務按鈕：
+     * 每次呼叫內跑 for 迴圈逐輪推算可完成日期，一旦可完成日期超過當月月底即停止迴圈並 return 鎖住下一輪按鈕。
+     */
+    function canUnlockNextRoundButton(candidateNextRound) {
+      const targetNextRound = Math.max(2, Number(candidateNextRound) || ((Number(appState && appState.currentRound) || 1) + 1));
+      const todayIso = getTodayIsoString();
+      const monthRange = getDefaultMonthRange();
+      const monthEndIso = (appState && appState.endDate && appState.endDate <= monthRange.endIso)
+        ? appState.endDate
+        : monthRange.endIso;
+
+      const startIso = (appState && appState.startDate) || monthRange.startIso;
+      const simStartIso = startIso > todayIso ? startIso : todayIso;
+      const isStartingToday = simStartIso === todayIso;
+
+      let dayOffset = 0;
+      let remainingFreeToday = isStartingToday
+        ? Math.max(0, FREE_MUSHROOMS_PER_DAY - (Number(appState && appState.mushroomsUsedToday) || 0))
+        : FREE_MUSHROOMS_PER_DAY;
+
+      const templateSteps = createClassicTemplateSteps();
+
+      const loopLimit = Math.max(targetNextRound, DEFAULT_MAX_MONTHLY_ROUNDS);
+      let monthOverflowAllowanceUsed = false;
+
+      for (let r = 1; r <= loopLimit; r++) {
+        const roundSteps = (appState && appState.rounds && Array.isArray(appState.rounds[r]))
+          ? appState.rounds[r]
+          : templateSteps;
+
+        const est = estimateRoundCompletionDateIso(roundSteps, simStartIso, dayOffset, remainingFreeToday);
+        dayOffset = est.nextDayOffset;
+        remainingFreeToday = est.nextFreeToday;
+
+        if (est.finishIso > monthEndIso) {
+          if (!monthOverflowAllowanceUsed) {
+            // 首次跨越當月月底（例如 12/27 接續 12/28～月底），允許顯示下一輪並多跑幾組任務
+            monthOverflowAllowanceUsed = true;
+          } else {
+            return {
+              canUnlock: false,
+              maxAllowedRound: Math.max(1, r - 1),
+              exceededRound: r,
+              exceededDateIso: est.finishIso,
+              monthEndIso,
+              reason: `第 ${r} 輪預計 ${formatShortDateWithWeekday(est.finishIso)} 才能完成，已超過當月（${formatShortDateWithWeekday(monthEndIso)}），已鎖住下一輪`
+            };
+          }
+        }
+
+        if (r === targetNextRound) {
+          return {
+            canUnlock: true,
+            maxAllowedRound: DEFAULT_MAX_MONTHLY_ROUNDS,
+            exceededRound: null,
+            exceededDateIso: est.finishIso,
+            monthEndIso,
+            reason: ''
+          };
+        }
+      }
+
+      return {
+        canUnlock: true,
+        maxAllowedRound: DEFAULT_MAX_MONTHLY_ROUNDS,
+        exceededRound: null,
+        exceededDateIso: null,
+        monthEndIso,
+        reason: ''
+      };
+    }
+
+    /**
+     * 計算當月可完成輪次上限（支援在當月日期內順暢解鎖至第 4 輪）
+     */
+    function getMaxCompletableRoundsInMonth() {
+      const highestActiveRound = Math.max(1, Number(appState && appState.currentRound) || 1);
+      let maxUnlocked = 1;
+
+      for (let nextR = 2; nextR <= DEFAULT_MAX_MONTHLY_ROUNDS; nextR++) {
+        const check = canUnlockNextRoundButton(nextR);
+        if (!check.canUnlock) {
+          return Math.max(maxUnlocked, highestActiveRound);
+        }
+        maxUnlocked = nextR;
+      }
+
+      return Math.max(maxUnlocked, highestActiveRound);
+    }
+
+    function getOrderedGroupKeysForRound(stepsList) {
+      const sorted = [...(stepsList || [])].sort((a, b) => {
+        if (a.stage !== b.stage) return a.stage - b.stage;
+        return a.step - b.step;
+      });
+      const keys = [];
+      const seen = new Set();
+      sorted.forEach((item) => {
+        const prefix = String(item.code || item.step || '1').split('.')[0] || '1';
+        const gKey = `${item.stage}-${prefix}`;
+        if (!seen.has(gKey)) {
+          seen.add(gKey);
+          keys.push(gKey);
+        }
+      });
+      return keys;
+    }
+
+    function evaluateStepLockStatus(item, stepsList) {
+      const roundNum = Math.max(1, Number(appState && appState.currentRound) || 1);
+      const orderedGroups = getOrderedGroupKeysForRound(stepsList);
+      const prefix = String(item.code || item.step || '1').split('.')[0] || '1';
+      const currentGroupKey = `${item.stage}-${prefix}`;
+      const currentGroupIdx = orderedGroups.indexOf(currentGroupKey);
+
+      if (!item.completed) {
+        if (roundNum > 1 && appState && appState.rounds) {
+          const prevRoundList = Array.isArray(appState.rounds[roundNum - 1]) ? appState.rounds[roundNum - 1] : [];
+          const prevRoundIncomplete = prevRoundList.some((p) => !p.completed);
+          if (prevRoundIncomplete) {
+            return {
+              locked: true,
+              reason: `請先完成第 ${roundNum - 1} 輪全部任務後，再進行第 ${roundNum} 輪任務`
+            };
+          }
+        }
+
+        for (let i = 0; i < currentGroupIdx; i++) {
+          const gKey = orderedGroups[i];
+          const [gStageStr, gPrefix] = gKey.split('-');
+          const gStage = Number(gStageStr);
+          const groupItems = stepsList.filter((s) => {
+            const p = String(s.code || s.step || '1').split('.')[0] || '1';
+            return s.stage === gStage && p === gPrefix;
+          });
+          const groupDone = groupItems.length > 0 && groupItems.every((s) => s.completed);
+          if (!groupDone) {
+            return {
+              locked: true,
+              reason: `請先完成 ${gKey} 任務組後，再接續 ${currentGroupKey} 任務組`
+            };
+          }
+        }
+        return { locked: false, reason: '' };
+      } else {
+        for (let i = currentGroupIdx + 1; i < orderedGroups.length; i++) {
+          const gKey = orderedGroups[i];
+          const [gStageStr, gPrefix] = gKey.split('-');
+          const gStage = Number(gStageStr);
+          const hasAnyDoneAfter = stepsList.some((s) => {
+            const p = String(s.code || s.step || '1').split('.')[0] || '1';
+            return s.stage === gStage && p === gPrefix && (s.completed || (Number(s.mushroomsDefeated) || 0) > 0);
+          });
+          if (hasAnyDoneAfter) {
+            return {
+              locked: true,
+              reason: `後方 ${gKey} 已有進度，請先取消後續任務再調整 ${currentGroupKey}`
+            };
+          }
+        }
+        return { locked: false, reason: '' };
+      }
+    }
 
     function createDefaultState() {
       const { startIso, endIso } = getDefaultMonthRange();
@@ -667,7 +821,6 @@
           rounds: normalizeRoundsMap(parsed.rounds)
         };
 
-        // 跨日自動重置今日已用免費打菇次數
         const todayIso = getTodayIsoString();
         if (merged.quotaDate !== todayIso) {
           merged.quotaDate = todayIso;
@@ -706,9 +859,6 @@
       return appState.rounds[rNum];
     }
 
-    // =========================================================================
-    // 4. 每日 3 次免費打菇自動排程推算（支援單日額度跨任務連續扣抵與兩段式時間顯示）
-    // =========================================================================
     function calculateScheduleForecast(stepsList = null, targetRoundNum = null) {
       const todayIso = getTodayIsoString();
       const simStartIso = appState.startDate > todayIso ? appState.startDate : todayIso;
@@ -721,7 +871,6 @@
 
       let currentScheduleDateIso = simStartIso;
 
-      // 若為第 2 輪以上，先依序消耗前面所有輪次未完成任務的蘑菇額度，讓日期與進度接續前一輪
       const activeRound = Math.max(1, Number(targetRoundNum ?? appState.currentRound) || 1);
       if (activeRound > 1 && appState.rounds && typeof appState.rounds === 'object') {
         const priorRounds = Object.keys(appState.rounds)
@@ -787,7 +936,6 @@
 
         stageMap[item.stage].allCompleted = false;
 
-        // 需打菇的任務：依「尚未勾選打完的剩餘蘑菇數」推算日期，支援同一天剩餘額度連續扣抵與兩段式時間顯示
         const mushReq = Math.max(0, Number(item.mushroomsRequired) || 0);
         const mushDone = Math.min(mushReq, Math.max(0, Number(item.mushroomsDefeated) || 0));
         let needed = Math.max(0, mushReq - mushDone);
@@ -840,7 +988,6 @@
         }
         stageMap[item.stage].estimatedDateIso = currentScheduleDateIso;
 
-        // 若某項打菇任務跨到隔天（segments.length >= 2），同一欄位拆成上下兩段顯示
         let primaryLabel = formatShortDateWithWeekday(finishIso);
         let secondaryLabel = '';
 
@@ -903,9 +1050,6 @@
       };
     }
 
-    // =========================================================================
-    // 5. 畫面渲染（每個 Stage 一張大卡片，內含可勾選任務列）
-    // =========================================================================
     function getTaskCategoryBadge(item) {
       if (Number(item.mushroomsRequired) > 0) {
         return {
@@ -1002,7 +1146,6 @@
       const roundSteps = getCurrentRoundSteps();
       const forecast = calculateScheduleForecast(roundSteps, currentRoundNum);
 
-      // 取得 Stage 大卡片容器並同步頂部活動資訊與輪次指示器
       const container = document.getElementById('taskListContainer');
       if (!container) return;
 
@@ -1032,10 +1175,16 @@
         .map(Number)
         .filter((n) => n >= 1)
         .sort((a, b) => a - b);
-      const maxRoundNum = roundNums.length > 0 ? Math.max(...roundNums, currentRoundNum) : currentRoundNum;
+      const maxCompletableRound = getMaxCompletableRoundsInMonth();
+      const nextRoundCheck = canUnlockNextRoundButton(currentRoundNum + 1);
+      const visibleRoundNums = roundNums.filter((n) => n <= maxCompletableRound);
+      if (!visibleRoundNums.includes(currentRoundNum)) {
+        visibleRoundNums.push(currentRoundNum);
+      }
+      visibleRoundNums.sort((a, b) => a - b);
 
       if (totalRoundsIndicator) {
-        totalRoundsIndicator.textContent = `目前第 ${currentRoundNum} / ${maxRoundNum} 輪`;
+        totalRoundsIndicator.textContent = `第 ${currentRoundNum} / ${maxCompletableRound} 輪（當月可完成上限）`;
       }
       if (eventNameInput && document.activeElement !== eventNameInput) {
         eventNameInput.value = appState.eventName || '';
@@ -1048,7 +1197,6 @@
       }
       if (todayLabel) todayLabel.textContent = todayIso;
 
-      // 同步本輪達成率、已完成與剩餘任務統計
       const totalStepsCount = forecast.sortedSteps.length;
       const completedStepsCount = forecast.sortedSteps.filter((s) => s.completed).length;
       const remainingStepsCount = Math.max(0, totalStepsCount - completedStepsCount);
@@ -1073,7 +1221,6 @@
       if (remainingCountNum) remainingCountNum.textContent = String(remainingStepsCount);
       if (overallProgressBar) overallProgressBar.style.width = `${pct}%`;
 
-      // 同步今日免費打菇額度按鈕（0 ~ 3 次）
       const usedToday = Math.min(FREE_MUSHROOMS_PER_DAY, Math.max(0, Number(appState.mushroomsUsedToday) || 0));
       const remainQuota = Math.max(0, FREE_MUSHROOMS_PER_DAY - usedToday);
       const remainQuotaSpan = document.getElementById('remainQuotaSpan');
@@ -1097,22 +1244,22 @@
         }).join('');
       }
 
-      // 同步預計完成日橫幅
       const forecastBanner = document.getElementById('forecastBannerBadge');
       if (forecastBanner) {
         if (!forecast.hasIncomplete) {
           forecastBanner.className = 'text-xs font-extrabold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-200';
           forecastBanner.textContent = `🎉 第 ${currentRoundNum} 輪任務已全部完成！`;
+          forecastBanner.classList.remove('hidden');
         } else if (forecast.isOverDeadline) {
-          forecastBanner.className = 'text-xs font-extrabold px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 border border-rose-200';
-          forecastBanner.textContent = `⚠️ 預計 ${formatShortDateWithWeekday(forecast.finalCompletionIso)} 完賽（逾截止日，估缺 ${forecast.shortageTickets} 菇券）`;
+          forecastBanner.classList.add('hidden');
+          forecastBanner.textContent = '';
         } else {
           forecastBanner.className = 'text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-200';
           forecastBanner.textContent = `📅 預計 ${formatShortDateWithWeekday(forecast.finalCompletionIso)} 完成本輪`;
+          forecastBanner.classList.remove('hidden');
         }
       }
 
-      // 同步 Stage 1 ~ 4 頁籤
       const stageTabsEl = document.getElementById('stageTabsContainer');
       if (stageTabsEl) {
         const allTabClass = stageFilter === 'ALL'
@@ -1127,23 +1274,35 @@
               : 'bg-white/95 text-slate-700 border-emerald-200 hover:bg-emerald-50';
             return `
               <button type="button" onclick="setStageFilter('${st.stage}')"
-                class="px-3 py-1.5 rounded-2xl text-xs font-extrabold border shrink-0 transition cursor-pointer ${cls}">
-                Stage ${st.stage}（${st.done}/${st.total}）
+                class="px-3.5 py-1.5 rounded-2xl text-xs font-extrabold border shrink-0 transition cursor-pointer ${cls}">
+                Stage ${st.stage} · ${st.done}/${st.total}
               </button>
             `;
           })
-        ];
-        stageTabsEl.innerHTML = tabsHtml.join('');
+        ].join('');
+        stageTabsEl.innerHTML = tabsHtml;
       }
 
-      // 同步底部輪次導覽按鈕與圓點指示器
       const prevBtn = document.getElementById('prevRoundBtn');
+      const nextBtn = document.getElementById('nextRoundBtn');
       const nextBtnLabel = document.getElementById('nextRoundBtnLabel');
       const roundDotsEl = document.getElementById('roundDotsContainer');
+      const isNextRoundLockedByMonthEnd = !nextRoundCheck.canUnlock;
+
       if (prevBtn) prevBtn.disabled = currentRoundNum <= 1;
-      if (nextBtnLabel) nextBtnLabel.textContent = `下一輪（第 ${currentRoundNum + 1} 輪）`;
+      if (nextBtn) {
+        nextBtn.disabled = isNextRoundLockedByMonthEnd;
+        nextBtn.title = isNextRoundLockedByMonthEnd
+          ? nextRoundCheck.reason
+          : `切換至第 ${currentRoundNum + 1} 輪`;
+      }
+      if (nextBtnLabel) {
+        nextBtnLabel.textContent = isNextRoundLockedByMonthEnd
+          ? `已鎖定（第 ${nextRoundCheck.exceededRound} 輪逾當月）`
+          : `下一輪（第 ${currentRoundNum + 1} 輪）`;
+      }
       if (roundDotsEl) {
-        roundDotsEl.innerHTML = roundNums.map((rNum) => {
+        roundDotsEl.innerHTML = visibleRoundNums.map((rNum) => {
           const rList = Array.isArray(appState.rounds[rNum]) ? appState.rounds[rNum] : [];
           const isRoundDone = rList.length > 0 && rList.every((item) => item.completed);
           const isCurrent = rNum === currentRoundNum;
@@ -1162,7 +1321,6 @@
         }).join('');
       }
 
-      // 若目前有篩選條件導致無符合項目，顯示清楚的提示卡片與一鍵還原全部篩選
       const hasActiveFilter = stageFilter !== 'ALL' || statusFilter !== 'ALL';
       const filteredStepsCount = forecast.sortedSteps.filter((item) => {
         if (stageFilter !== 'ALL' && String(item.stage) !== String(stageFilter)) return false;
@@ -1186,18 +1344,11 @@
         return;
       }
 
-      // 依目前篩選條件整理各 Stage 的任務分組
       const groupedByStage = new Map();
       forecast.sortedSteps.forEach((item) => {
-        if (stageFilter !== 'ALL' && String(item.stage) !== String(stageFilter)) {
-          return;
-        }
-        if (statusFilter === 'TODO' && item.completed) {
-          return;
-        }
-        if (statusFilter === 'DONE' && !item.completed) {
-          return;
-        }
+        if (stageFilter !== 'ALL' && String(item.stage) !== String(stageFilter)) return;
+        if (statusFilter === 'TODO' && item.completed) return;
+        if (statusFilter === 'DONE' && !item.completed) return;
         if (!groupedByStage.has(item.stage)) {
           groupedByStage.set(item.stage, []);
         }
@@ -1211,68 +1362,115 @@
         { bar: 'from-green-600 to-emerald-700', border: 'border-green-300', subBg: 'bg-green-50/25', pill: 'bg-emerald-950/25 text-white' }
       ];
 
+      const subGroupPalette = {
+        '1': {
+          box: 'rounded-2xl border-2 border-amber-300/90 bg-amber-50/55 my-2 mx-2.5 sm:mx-3.5 overflow-hidden shadow-2xs',
+          header: 'bg-amber-100/90 text-amber-950 border-b border-amber-200/90',
+          pill: 'bg-amber-200/90 text-amber-950 border-amber-300',
+          rowBg: 'bg-amber-50/45 hover:bg-amber-50/80'
+        },
+        '2': {
+          box: 'rounded-2xl border-2 border-sky-300/90 bg-sky-50/55 my-2 mx-2.5 sm:mx-3.5 overflow-hidden shadow-2xs',
+          header: 'bg-sky-100/90 text-sky-950 border-b border-sky-200/90',
+          pill: 'bg-sky-200/90 text-sky-950 border-sky-300',
+          rowBg: 'bg-sky-50/45 hover:bg-sky-50/80'
+        },
+        '3': {
+          box: 'rounded-2xl border-2 border-violet-300/90 bg-violet-50/55 my-2 mx-2.5 sm:mx-3.5 overflow-hidden shadow-2xs',
+          header: 'bg-violet-100/90 text-violet-950 border-b border-violet-200/90',
+          pill: 'bg-violet-200/90 text-violet-950 border-violet-300',
+          rowBg: 'bg-violet-50/45 hover:bg-violet-50/80'
+        },
+        '4': {
+          box: 'rounded-2xl border-2 border-rose-300/90 bg-rose-50/55 my-2 mx-2.5 sm:mx-3.5 overflow-hidden shadow-2xs',
+          header: 'bg-rose-100/90 text-rose-950 border-b border-rose-200/90',
+          pill: 'bg-rose-200/90 text-rose-950 border-rose-300',
+          rowBg: 'bg-rose-50/45 hover:bg-rose-50/80'
+        }
+      };
+
       let html = '';
       Array.from(groupedByStage.entries())
-        .sort((a, b) => a[0] - b[0])
-        .forEach(([stageNum, steps], idx) => {
-          const stageSummary = forecast.stages.find((s) => s.stage === stageNum);
-          const theme = stageThemes[idx % stageThemes.length];
-          const stageDone = stageSummary ? stageSummary.done : 0;
-          const stageTotal = stageSummary ? stageSummary.total : steps.length;
+        .sort((a, b) => Number(a[0]) - Number(b[0]))
+        .forEach(([stageNum, steps]) => {
+          const theme = stageThemes[(Number(stageNum) - 1) % stageThemes.length] || stageThemes[0];
+          const allStageSteps = forecast.sortedSteps.filter((s) => Number(s.stage) === Number(stageNum));
+          const stageDone = allStageSteps.filter((s) => s.completed).length;
+          const stageTotal = allStageSteps.length;
           const stageRem = Math.max(0, stageTotal - stageDone);
-          const stageDateText = stageSummary && stageSummary.allCompleted
-            ? '✓ 本階段已完成'
-            : (stageSummary && stageSummary.estimatedDateIso
-                ? `預計 ${formatShortDateWithWeekday(stageSummary.estimatedDateIso)} 完成`
-                : '');
+          const stageSummary = forecast.stages.find((st) => Number(st.stage) === Number(stageNum));
+          const stageDateText = (stageSummary && stageSummary.allCompleted)
+            ? '本階段已完成'
+            : ((stageSummary && stageSummary.estimatedDateIso)
+              ? `預計 ${formatShortDateWithWeekday(stageSummary.estimatedDateIso)}`
+              : '待排程');
 
-          const rowsHtml = steps.map((item, rowIdx) => {
+          const groupedByPrefix = new Map();
+          steps.forEach((item) => {
+            const codeStr = String(item.code || item.step || '1');
+            const prefix = codeStr.split('.')[0] || '1';
+            if (!groupedByPrefix.has(prefix)) {
+              groupedByPrefix.set(prefix, []);
+            }
+            groupedByPrefix.get(prefix).push(item);
+          });
+
+          const renderSingleStepRow = (item, groupStyle, dashGroupCode) => {
             const fc = forecast.stepForecastMap[item.id];
             const isOver = !item.completed && fc.dateIso && fc.dateIso > appState.endDate;
-            const badgeCode = item.code || String(item.step);
+            const lockInfo = evaluateStepLockStatus(item, roundSteps);
+            const isLocked = Boolean(lockInfo && lockInfo.locked);
             const cat = getTaskCategoryBadge(item);
             const isMushroomTask = Number(item.mushroomsRequired) > 0;
             const stripeBg = item.completed
-              ? 'bg-emerald-50/80 border-l-4 border-l-emerald-500'
-              : `${cat.rowTint} border-l-4 ${isMushroomTask ? 'border-l-rose-400' : 'border-l-emerald-200/80'}`;
+              ? 'bg-emerald-50/85 border-l-4 border-l-emerald-500'
+              : (isLocked
+                  ? 'bg-slate-100/75 opacity-75 border-l-4 border-l-slate-300'
+                  : `${groupStyle.rowBg} border-l-4 ${isMushroomTask ? 'border-l-rose-400' : 'border-l-emerald-300/80'}`);
 
             const actionControlHtml = isMushroomTask
-              ? renderMushroomCheckboxesHtml(item)
+              ? `
+                <div class="flex flex-col items-end gap-1 shrink-0 ${isLocked ? 'pointer-events-none opacity-65' : ''}">
+                  ${renderMushroomCheckboxesHtml(item)}
+                  ${isLocked ? `<span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-200">🔒 需先完成前置任務組</span>` : ''}
+                </div>
+              `
               : `
-                <div class="flex flex-col items-end shrink-0">
-                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border cursor-pointer select-none shrink-0 transition active:scale-95 ${
-                    item.completed
-                      ? 'bg-emerald-500 border-emerald-500 text-white shadow-2xs'
-                      : 'bg-white hover:bg-emerald-50 border-emerald-300 text-slate-700 shadow-2xs'
-                  }">
-                    <input type="checkbox" ${item.completed ? 'checked' : ''}
+                <div class="flex flex-col items-end gap-1 shrink-0">
+                  <label title="${isLocked ? escapeHtml(lockInfo.reason) : '勾選完成此任務'}"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border select-none shrink-0 transition active:scale-95 ${
+                      item.completed
+                        ? 'bg-emerald-500 border-emerald-500 text-white shadow-2xs cursor-pointer'
+                        : (isLocked
+                            ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
+                            : 'bg-white hover:bg-emerald-50 border-emerald-300 text-slate-700 shadow-2xs cursor-pointer')
+                    }">
+                    <input type="checkbox" ${item.completed ? 'checked' : ''} ${isLocked ? 'disabled' : ''}
                       onchange="toggleStepCompleted('${item.id}')"
-                      class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
-                    <span class="text-xs font-extrabold">${item.completed ? '已完成' : '勾選'}</span>
+                      class="w-4 h-4 rounded accent-emerald-600 ${isLocked ? 'cursor-not-allowed' : 'cursor-pointer'}" />
+                    <span class="text-xs font-extrabold">${item.completed ? '已完成' : (isLocked ? '未解鎖' : '勾選')}</span>
                   </label>
+                  ${isLocked ? `<span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-200 max-w-[11rem] text-right leading-tight">🔒 前置任務未完成</span>` : ''}
                 </div>
               `;
 
             return `
               <div class="stage-row-item flex items-center justify-between gap-3 px-3.5 sm:px-4 py-3 transition ${stripeBg}">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                  <!-- 步驟編號膠囊 (1.1, 4.2...) -->
-                  <span class="min-w-[2.5rem] px-1.5 h-6 rounded-full flex items-center justify-center text-[11px] font-black font-mono shrink-0 border ${
+                  <span class="min-w-[2.75rem] px-2 h-6 rounded-full flex items-center justify-center text-[11px] font-black font-mono shrink-0 border ${
                     item.completed
                       ? 'bg-emerald-500 text-white border-emerald-500'
                       : cat.codeBadge
                   }">
-                    ${escapeHtml(badgeCode)}
+                    ${escapeHtml(dashGroupCode)}
                   </span>
 
-                  <!-- 任務類型圓形圖示 -->
                   <span class="w-8 h-8 rounded-full border flex items-center justify-center text-sm shrink-0 shadow-2xs ${
                     item.completed ? 'bg-emerald-100 border-emerald-300 text-emerald-700' : cat.bg
                   }">
                     ${item.completed ? '✓' : cat.icon}
                   </span>
 
-                  <!-- 任務名稱與上下堆疊的預計日期 -->
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="stage-row-title text-xs sm:text-sm font-extrabold break-words ${
@@ -1313,15 +1511,45 @@
                   </div>
                 </div>
 
-                <!-- 依任務類型呈現上下堆疊的蘑菇勾選或單項完成勾選 -->
                 ${actionControlHtml}
+              </div>
+            `;
+          };
+
+          const rowsHtml = Array.from(groupedByPrefix.entries()).map(([prefix, groupSteps]) => {
+            const gStyle = subGroupPalette[prefix] || subGroupPalette['1'];
+            const dashGroupLabel = `${stageNum}-${prefix}`;
+            const groupDone = groupSteps.filter((s) => s.completed).length;
+            const groupTotal = groupSteps.length;
+            const groupAllDone = groupTotal > 0 && groupDone === groupTotal;
+            const groupInnerRows = groupSteps.map((st) => renderSingleStepRow(st, gStyle, dashGroupLabel)).join('');
+
+            return `
+              <div class="${gStyle.box}">
+                <div class="px-3.5 py-2 flex items-center justify-between gap-2 ${gStyle.header}">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-black border ${gStyle.pill}">
+                      ${escapeHtml(dashGroupLabel)} 任務組
+                    </span>
+                    <span class="text-[11px] font-bold opacity-85">
+                      完成 ${escapeHtml(dashGroupLabel)} 全數項目後可接續下一組
+                    </span>
+                  </div>
+                  <span class="text-[11px] font-mono font-black px-2 py-0.5 rounded-full ${
+                    groupAllDone ? 'bg-emerald-600 text-white' : 'bg-white/80 text-slate-800 border border-black/10'
+                  }">
+                    ${groupDone}/${groupTotal}
+                  </span>
+                </div>
+                <div class="divide-y divide-slate-200/75">
+                  ${groupInnerRows}
+                </div>
               </div>
             `;
           }).join('');
 
           html += `
             <article class="bg-white rounded-3xl shadow-[0_8px_24px_-8px_rgba(16,185,129,0.18)] border-2 ${theme.border} overflow-hidden">
-              <!-- Stage 卡片頂部橫幅 -->
               <div class="bg-gradient-to-r ${theme.bar} text-white px-4 py-3 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="px-2.5 py-0.5 rounded-xl bg-white/25 text-xs font-black tracking-wider">
@@ -1337,7 +1565,6 @@
                 </div>
               </div>
 
-              <!-- 該 Stage 內的所有任務列 -->
               <div class="divide-y divide-slate-200/80 ${theme.subBg}">
                 ${rowsHtml}
               </div>
@@ -1348,14 +1575,10 @@
       container.innerHTML = html;
     }
 
-    // =========================================================================
-    // 6. 互動事件處理與輪次向左滑動轉場
-    // =========================================================================
     function triggerRoundSlideAnimation(direction) {
       const container = document.getElementById('roundSlideContainer');
       if (!container) return;
       container.classList.remove('animate-round-next', 'animate-round-prev');
-      // 透過雙層 requestAnimationFrame 重新觸發 CSS 滑動轉場動畫
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           container.classList.add(direction === 'prev' ? 'animate-round-prev' : 'animate-round-next');
@@ -1366,6 +1589,12 @@
     function switchToRound(targetRound) {
       const nextNum = Math.max(1, Number(targetRound) || 1);
       const prevNum = Number(appState.currentRound) || 1;
+      const unlockCheck = canUnlockNextRoundButton(nextNum);
+
+      if (nextNum > prevNum && !unlockCheck.canUnlock) {
+        showToast(`🔒 ${unlockCheck.reason}`);
+        return;
+      }
       if (nextNum === prevNum) return;
 
       const isNewRound = !Array.isArray(appState.rounds[nextNum]);
@@ -1405,6 +1634,14 @@
       const steps = getCurrentRoundSteps();
       const target = steps.find((s) => s.id === stepId);
       if (!target) return;
+
+      const lockInfo = evaluateStepLockStatus(target, steps);
+      if (lockInfo && lockInfo.locked) {
+        showToast(`🔒 ${lockInfo.reason}`);
+        renderAll();
+        return;
+      }
+
       target.completed = !target.completed;
       const mushReq = Math.max(0, Number(target.mushroomsRequired) || 0);
       if (mushReq > 0) {
@@ -1426,12 +1663,20 @@
       const idx = Math.min(totalMush, Math.max(1, Number(unitIndex) || 1));
       const currentDefeated = Math.min(totalMush, Math.max(0, Number(target.mushroomsDefeated) || 0));
 
-      // 若勾選第 idx 顆，將 1..idx 視為已打；若取消勾選 idx，則將已打數量退回 idx - 1
       let nextDefeated = currentDefeated;
       if (idx > currentDefeated) {
         nextDefeated = idx;
       } else {
         nextDefeated = idx - 1;
+      }
+
+      if (nextDefeated > currentDefeated) {
+        const lockInfo = evaluateStepLockStatus(target, steps);
+        if (lockInfo && lockInfo.locked) {
+          showToast(`🔒 ${lockInfo.reason}`);
+          renderAll();
+          return;
+        }
       }
 
       target.mushroomsDefeated = Math.min(totalMush, Math.max(0, nextDefeated));
@@ -1490,9 +1735,6 @@
       });
     }
 
-    // =========================================================================
-    // 7. 一鍵備份至 Google 試算表（免設欄位・包含輪次欄位）與還原
-    // =========================================================================
     const SHEET_HEADERS = [
       '備份時間',
       '活動名稱',
@@ -1714,9 +1956,6 @@
       return res;
     }
 
-    // =========================================================================
-    // 8. 彈窗與提示工具
-    // =========================================================================
     function openModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1761,9 +2000,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // =========================================================================
-    // 9. 啟動初始化
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       try {
         appState = loadStateFromStorage();
@@ -1810,7 +2046,6 @@
           });
         }
 
-        // 當瀏覽器從背景分頁切回前景時，檢查是否跨日並自動刷新日期與額度
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden && appState) {
             renderAll();
