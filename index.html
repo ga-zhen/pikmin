@@ -519,22 +519,46 @@
       return normalized;
     }
 
+    function getTaipeiDateParts() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const values = {};
+      parts.forEach((part) => { if (part.type !== 'literal') values[part.type] = part.value; });
+      return { year: Number(values.year), month: Number(values.month), day: Number(values.day) };
+    }
+
     function getTodayIsoString() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      const { year, month, day } = getTaipeiDateParts();
+      return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     }
 
     function getDefaultMonthRange() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth();
-      const startIso = `${y}-${String(m + 1).padStart(2, '0')}-01`;
-      const lastDay = new Date(y, m + 1, 0).getDate();
-      const endIso = `${y}-${String(m + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+      const { year, month } = getTaipeiDateParts();
+      const startIso = `${year}-${String(month).padStart(2, '0')}-01`;
+      const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+      const endIso = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
       return { startIso, endIso };
+    }
+
+    function createJanuaryWaitingState() {
+      return {
+        monthlyWaiting: true,
+        eventName: '2027 年 1 月活動任務',
+        startDate: '2027-01-01',
+        endDate: '2027-01-31',
+        currentRound: 1,
+        quotaDate: '2027-01-01',
+        mushroomsUsedToday: 0,
+        rounds: {}
+      };
+    }
+
+    function checkJanuaryRollover() {
+      if (getTodayIsoString() < '2027-01-01' || (appState && appState.monthlyWaiting)) return;
+      appState = createJanuaryWaitingState();
+      saveStateToStorage();
+      renderAll();
     }
 
     function addDaysToIso(isoStr, days) {
@@ -798,6 +822,11 @@
       const fallback = createDefaultState();
       try {
         const raw = readStorageSafely(STORAGE_KEY);
+        if (getTodayIsoString() >= '2027-01-01') {
+          const waitingState = createJanuaryWaitingState();
+          writeStorageSafely(STORAGE_KEY, JSON.stringify(waitingState));
+          return waitingState;
+        }
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return fallback;
@@ -1136,6 +1165,28 @@
     function renderAll() {
       if (!appState) appState = createDefaultState();
       const todayIso = getTodayIsoString();
+      if (appState.monthlyWaiting) {
+        const headerTitle = document.getElementById('headerEventTitle');
+        const monthBadge = document.getElementById('headerMonthBadge');
+        const roundBadge = document.getElementById('headerRoundBadge');
+        const roundContainer = document.getElementById('roundSlideContainer');
+        const taskContainer = document.getElementById('taskListContainer');
+        if (headerTitle) headerTitle.textContent = '2027 年 1 月活動任務';
+        if (monthBadge) monthBadge.textContent = '2027年1月 活動挑戰';
+        if (roundBadge) roundBadge.hidden = true;
+        if (roundContainer) {
+          if (roundContainer.children[0]) roundContainer.children[0].hidden = true;
+          if (roundContainer.children[1]) roundContainer.children[1].hidden = true;
+        }
+        ['prevRoundBtn', 'nextRoundBtn', 'roundDotsContainer', 'stageTabsContainer'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.hidden = true;
+        });
+        if (taskContainer) {
+          taskContainer.innerHTML = `<div class="bg-white/95 rounded-3xl border-2 border-emerald-200/90 shadow-sm p-8 sm:p-10 text-center space-y-3"><div class="text-4xl">🌱</div><h2 class="text-lg sm:text-xl font-black text-slate-800">等待 1 月活動任務公布</h2><p class="text-sm text-slate-500 leading-relaxed">2027 年 1 月任務清單尚未更新，公布後再補上最新任務內容。</p></div>`;
+        }
+        return;
+      }
       if (appState.quotaDate !== todayIso) {
         appState.quotaDate = todayIso;
         appState.mushroomsUsedToday = 0;
@@ -2048,11 +2099,13 @@
 
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden && appState) {
+            checkJanuaryRollover();
             renderAll();
           }
         });
 
         renderAll();
+        window.setInterval(checkJanuaryRollover, 1000);
       } catch (initErr) {
         console.error('初始化進度表發生例外：', initErr);
         appState = createDefaultState();
